@@ -1,0 +1,27 @@
+@"
+# Dependencies
+node_modules/
+.pnpm-store/
+.yarn/
+
+# Build
+dist/
+.cache/
+.temp/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+
+# System
+.DS_Store
+Thumbs.db
+"@ | Out-File -FilePath .\.gitignore -Encoding utf8

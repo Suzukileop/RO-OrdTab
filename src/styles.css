@@ -1,0 +1,460 @@
+:root {
+  --green:#0aa65b;
+  --blue:#0c62ad;
+  --light:#f7f7f7;
+  --border:#3a6ea5;
+  --text:#222;
+  --danger:#c62828;
+}
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{margin:0;font-family:Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:#ffffff;color:var(--text)}
+
+.page {
+  max-width:1200px;
+  margin:0 auto;
+  padding:16px 12px 40px;
+}
+
+.header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:8px 12px;
+  margin-bottom:12px;
+}
+.chip {
+  background:var(--green);
+  color:#fff;
+  padding:10px 16px;
+  border-radius:4px;
+  font-weight:700;
+  text-transform:uppercase;
+}
+.title {
+  color:var(--danger);
+  font-size:40px;
+  font-weight:800;
+  text-align:center;
+}
+
+.action-chip { background:#199b45 }
+
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.btn{
+  background:#fff;border:1px solid var(--border);color:var(--blue);padding:8px 12px;border-radius:6px;cursor:pointer;font-weight:600
+}
+.btn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+.icon-btn{background:transparent;border:none;cursor:pointer;margin-left:6px;font-size:16px}
+.icon-btn:disabled{opacity:.4;cursor:not-allowed}
+
+.grid{display:grid;gap:10px}
+
+.table-wrap{border:2px solid var(--border);padding:8px;background:#fff;width:100%;margin:20px auto;display:flex;flex-direction:column;align-items:center}
+.table-section{margin-bottom:20px}
+.task-row{display:flex;gap:4px;justify-content:flex-start;overflow-x:auto}
+.task-cell{padding:0;border:2px solid #333;min-width:80px;flex-shrink:0}
+
+/* Style spécial pour les tâches du chemin critique */
+.critical-task-cell {
+  border: 3px solid #c62828 !important;
+}
+
+.inner-table{width:100%;height:100%;border-collapse:collapse}
+.inner-table td{border:none;padding:4px;text-align:center;font-size:12px;vertical-align:top}
+.inner-table tr:first-child td{border-top:none}
+.inner-table tr:last-child td{border-bottom:2px solid #333}
+.inner-table tr:first-child td{border-bottom:1px solid #333}
+.inner-table tr:last-child td:first-child{border-right:1px solid #333}
+.inner-table tr:last-child td:last-child{border-left:1px solid #333}
+.inner-table td div{margin:1px 0}
+.table-title{background:var(--blue);color:#fff;padding:8px 12px;font-size:22px;font-weight:700;margin-bottom:8px}
+.table-scroll{overflow-x:auto;max-width:100%}
+.tab{min-width:max-content;border-collapse:collapse}
+.tab th,.tab td{border:2px solid #333;padding:8px;text-align:center}
+.tab thead th{background:var(--blue);color:#fff}
+.hstack{display:flex;align-items:center;justify-content:center}
+.col-hovered{outline:2px solid var(--blue)}
+.cell-content{position:relative}
+.delete-btn{background:var(--danger);color:#fff;border:none;border-radius:50%;width:20px;height:20px;cursor:pointer;font-size:14px;font-weight:bold;box-shadow:0 2px 4px rgba(0,0,0,0.2);display:flex;align-items:center;justify-content:center}
+.delete-btn:hover{background:#b71c1c}
+
+.small{font-size:12px}
+.muted{opacity:.8}
+.danger{color:var(--danger)}
+
+.cells-3{grid-template-columns:repeat(3,1fr)}
+.cells-2{grid-template-columns:repeat(2,1fr)}
+
+.boxed{border:2px solid var(--border);padding:8px}
+
+.footer-note{margin-top:16px;color:#666;font-size:12px}
+
+/* Chemin critique - Design exact comme l'image */
+.critical-path {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 15px;
+  padding: 30px;
+  overflow-x: auto;
+  min-height: 120px;
+  width: 100%;
+}
+
+.critical-task {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.task-circle {
+  width: 50px;
+  height: 50px;
+  border: 2px dashed #333;
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 16px;
+  color: #333;
+  flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.task-arrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  min-width: 60px;
+}
+
+.arrow-duration {
+  font-size: 12px;
+  font-weight: bold;
+  color: #333;
+  background: white;
+  padding: 1px 4px;
+  border-radius: 2px;
+  z-index: 2;
+  border: 1px solid #ddd;
+}
+
+.arrow-line {
+  width: 50px;
+  height: 2px;
+  background: #c62828;
+  position: relative;
+}
+
+.arrow-line::after {
+  content: '';
+  position: absolute;
+  right: -6px;
+  top: -2px;
+  width: 0;
+  height: 0;
+  border-left: 6px solid #c62828;
+  border-top: 3px solid transparent;
+  border-bottom: 3px solid transparent;
+}
+
+/* Compact input sizes */
+.tab input{
+  height:24px;
+  padding:3px 6px;
+  font-size:12px;
+}
+
+/* Formulaire vertical */
+.form-section {
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.form-section h3 {
+  margin: 0 0 16px 0;
+  color: var(--blue);
+  font-size: 18px;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+  align-items: end;
+  flex-wrap: wrap;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 150px;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.form-group input {
+  padding: 8px 12px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  font-size: 14px;
+  height: 36px;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 2px rgba(12, 98, 173, 0.2);
+}
+
+.form-group input:disabled {
+  background-color: #f5f5f5;
+  color: #666;
+  cursor: not-allowed;
+}
+
+.help-text {
+  color: #666;
+  font-size: 12px;
+  font-style: italic;
+  margin-top: 2px;
+}
+
+.task-id {
+  font-weight: 700;
+  color: var(--text);
+  font-size: 14px;
+}
+
+/* Message d'erreur */
+.error-message {
+  background: #ffebee;
+  color: #c62828;
+  border: 1px solid #ffcdd2;
+  border-radius: 4px;
+  padding: 12px;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+/* Message de succès */
+.success-message {
+  background: #e8f5e8;
+  color: #2e7d32;
+  border: 1px solid #c8e6c9;
+  border-radius: 4px;
+  padding: 12px;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+/* Section des tâches en attente */
+.pending-section {
+  background: #fff3e0;
+  border-color: #ffcc02;
+}
+
+.pending-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.pending-task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  border: 1px solid #ffcc02;
+  border-radius: 6px;
+  padding: 12px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.pending-task-info {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.pending-task-info .task-id {
+  font-weight: 700;
+  color: var(--blue);
+  font-size: 16px;
+  min-width: 40px;
+}
+
+.pending-task-info .task-duration {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.pending-task-info .task-preds {
+  color: #666;
+  font-style: italic;
+}
+
+.remove-btn {
+  background: #f44336;
+  color: white;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.remove-btn:hover {
+  background: #d32f2f;
+  transform: scale(1.1);
+}
+
+.pending-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+/* Bouton calculer animé */
+.calculate-btn {
+  background: var(--blue);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  font-weight: 700;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.calculate-btn:hover {
+  background: #0a4a8a;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(12, 98, 173, 0.3);
+}
+
+.calculate-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.calculate-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.calculate-btn:active::before {
+  width: 300px;
+  height: 300px;
+}
+
+/* Section de modification */
+.edit-section {
+  background: #e3f2fd;
+  border-color: var(--blue);
+}
+
+.form-actions {
+  display: flex;
+  gap: 8px;
+  align-items: end;
+}
+
+/* Boutons d'action dans le tableau */
+.action-buttons {
+  position: absolute;
+  top: -16px;
+  right: -16px;
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
+}
+
+.edit-btn {
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: bold;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.edit-btn:hover {
+  background: #0a4a8a;
+}
+
+/* Boutons de test et reset */
+.test-btn {
+  background: #4caf50;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  font-weight: 700;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  border-radius: 6px;
+}
+
+.test-btn:hover {
+  background: #388e3c;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+}
+
+.reset-btn {
+  background: #f44336;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  font-weight: 700;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  border-radius: 6px;
+}
+
+.reset-btn:hover {
+  background: #d32f2f;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(244, 67, 54, 0.4);
+}
+
+
